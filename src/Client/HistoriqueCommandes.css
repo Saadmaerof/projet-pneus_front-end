@@ -1,0 +1,165 @@
+.historique-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 90px 20px 40px;
+  font-family: 'Barlow', sans-serif;
+}
+
+.historique-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.historique-header h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 2px;
+  color: #111;
+  margin: 0;
+}
+
+.historique-header select {
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: #fff;
+}
+
+/* ── STATS ── */
+.historique-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: #f7f9fc;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #888;
+  margin: 0 0 4px;
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 600;
+  color: #111;
+  margin: 0;
+}
+
+/* ── LISTE ── */
+.historique-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.historique-empty {
+  color: #999;
+  font-size: 13px;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.commande-card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.commande-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.commande-icon-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.commande-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: #f0f7ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1e90ff;
+  font-size: 18px;
+}
+
+.commande-num {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  margin: 0;
+}
+
+.commande-date {
+  font-size: 12px;
+  color: #999;
+  margin: 0;
+}
+
+/* ── BADGES ── */
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 5px;
+  text-transform: uppercase;
+}
+
+.badge-success { background: #e3f6e8; color: #1e8e3e; }
+.badge-info    { background: #e6f1fb; color: #1e90ff; }
+.badge-danger  { background: #fdeaea; color: #d93025; }
+
+/* ── LIGNES DE COMMANDE ── */
+.commande-lignes {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ligne-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #555;
+}
+
+.ligne-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+.erreur {
+  color: #d93025;
+  text-align: center;
+  padding: 40px 0;
+}
+
+@media (max-width: 600px) {
+  .historique-stats { grid-template-columns: 1fr; }
+}

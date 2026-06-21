@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css');
+
+/* 
+   NAVBAR — BASE (Desktop ≥ 900px)
+*/
+.navbar {
+    position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  height: 66px;
+  border-bottom: 2px solid #1e90ff;
+  box-shadow: 0 1px 8px rgba(30, 144, 255, 0.08);
+  font-family: 'Barlow', sans-serif;
+}
+
+/* ── GAUCHE ── */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* ── LOGO ── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 4px;
+  color: #111;
+  line-height: 1;
+}
+
+.logo-name span {
+  color: #1e90ff;
+}
+
+.logo-tagline {
+  font-size: 8px;
+  letter-spacing: 2.5px;
+  color: #aaa;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* ── DIVIDER ── */
+.nav-divider {
+  width: 1px;
+  height: 28px;
+  background: #e5e5e5;
+}
+
+/* ── NAV LINKS ── */
+.nav-link {
+  color: #555;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 5px;
+  transition: color 0.2s, background 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  border: none;
+  background: none;
+  font-family: 'Barlow', sans-serif;
+}
+
+.nav-link:hover {
+  color: #1e90ff;
+  background: #f0f7ff;
+}
+
+.nav-link i {
+  font-size: 14px;
+}
+
+/* ── RDV BUTTON ── */
+.rdv-btn {
+  background: #1e90ff !important;
+  color: #fff !important;
+  padding: 7px 16px !important;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.rdv-btn:hover {
+  background: #0a7ae0 !important;
+  color: #fff !important;
+}
+
+.rdv-btn:active {
+  transform: scale(0.97);
+}
+
+/* ── DROITE ── */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #666;
+  transition: background 0.15s, color 0.15s;
+  position: relative;
+  border: none;
+  background: none;
+}
+
+.icon-btn:hover {
+  background: #f0f7ff;
+  color: #1e90ff;
+}
+
+.icon-btn i {
+  font-size: 20px;
+}
+
+/* ── BADGE PANIER ── */
+.cart-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: #1e90ff;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/*
+   TABLETTE — ≤ 900px
+*/
+@media (max-width: 900px) {
+  .navbar        { padding: 0 16px; height: 46px; }
+  .navbar-left   { gap: 10px; }
+  .navbar-right  { gap: 2px; }
+
+  .logo-mark     { width: 24px; height: 24px; }
+  .logo-name     { font-size: 18px; letter-spacing: 3px; }
+  .logo-tagline  { font-size: 6px; }
+  .nav-divider   { height: 18px; }
+
+  .nav-link      { font-size: 9px; padding: 4px 7px; gap: 3px; }
+  .nav-link i    { font-size: 11px; }
+
+  .rdv-btn       { font-size: 9px; padding: 4px 10px !important; }
+
+  .icon-btn      { width: 28px; height: 28px; }
+  .icon-btn i    { font-size: 14px; }
+
+  .cart-badge    { width: 11px; height: 11px; font-size: 6.5px; top: 2px; right: 2px; }
+
+  .navbar-spacer { height: 46px; }
+  .mobile-drawer { top: 46px; }
+}
+/*
+   MOBILE — ≤ 600px
+*/
+@media (max-width: 600px) {
+  .navbar        { padding: 0 12px; height: 42px; }
+  .navbar-left   { gap: 8px; }
+  .navbar-right  { gap: 1px; }
+
+
+  .logo-mark     { width: 20px; height: 20px; }
+  .logo-name     { font-size: 15px; letter-spacing: 2.5px; }
+  .logo-tagline  { display: none; }
+  .nav-divider   { height: 16px; }
+
+  .nav-link      { font-size: 7.5px; padding: 3px 5px; gap: 2px; }
+  .nav-link i    { font-size: 9px; }
+
+  .rdv-btn       { font-size: 7.5px; padding: 3px 8px !important; }
+  .rdv-btn .rdv-full  { display: none; }
+  .rdv-btn .rdv-short { display: inline; }
+
+  .icon-btn      { width: 26px; height: 26px; }
+  .icon-btn i    { font-size: 13px; }
+
+  .cart-badge    { width: 10px; height: 10px; font-size: 6px; top: 2px; right: 2px; }
+
+  .navbar-spacer { height: 42px; }
+  .mobile-drawer { top: 42px; }
+  .drawer-icons  { display: flex; }
+}
+html {
+  scroll-behavior: smooth;
+}

@@ -1,0 +1,454 @@
+/* ════════════════════════════════════════
+   BASE (Partagé par tous les breakpoints)
+   Charte Graphique BNCH Pneus
+   ════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+.panier-page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  padding: 1.5rem 1rem;
+  max-width: 1200px;
+  margin: 80px auto 40px; /* Aligné sous le header du site */
+}
+
+/* ── Header du Panier ── */
+.panier-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.panier-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0c1a30;
+  margin: 0;
+}
+
+.panier-badge {
+  background: #1084ff15;
+  color: #1084ff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 30px;
+}
+
+.btn-vider {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #94a3b8;
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+.btn-vider:hover { 
+  background: #fff1f2; 
+  color: #ef4444; 
+}
+
+/* ── Liste d'articles ── */
+.panier-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panier-empty {
+  font-size: 15px;
+  color: #64748b;
+  text-align: center;
+  padding: 3rem 0;
+}
+
+/* ── Carte Article Unique ── */
+.cart-item {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  transition: box-shadow 0.2s ease;
+}
+.cart-item:hover {
+  box-shadow: 0 4px 12px rgba(16, 132, 255, 0.04);
+}
+
+.item-img {
+  width: 80px;
+  height: 80px;
+  min-width: 80px;
+  border-radius: 10px;
+  background: radial-gradient(circle, #ffffff 0%, #f1f5f9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid #f1f5f9;
+}
+.item-img img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  display: block;
+}
+
+.item-info { 
+  flex: 1; 
+  min-width: 0; 
+}
+
+.item-marque {
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0 0 2px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.item-modele {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0c1a30;
+  margin: 0 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.item-dim {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  margin: 0 0 6px;
+}
+.item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.item-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 30px;
+}
+.item-badge--saison {
+  background: #1084ff10;
+  color: #1084ff;
+}
+.item-badge--indice {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* ── Contrôles Quantité ── */
+.item-qty {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #f1f5f9;
+  padding: 3px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.qty-btn {
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0c1a30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  transition: background 0.15s;
+}
+.qty-btn:hover { background: #e2e8f0; }
+.qty-val {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 24px;
+  text-align: center;
+  color: #0c1a30;
+}
+
+/* ── Tarifs d'un article ── */
+.item-prix {
+  text-align: right;
+  flex-shrink: 0;
+}
+.prix-total {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  color: #0c1a30;
+}
+.prix-unit {
+  font-size: 12px;
+  font-weight: 500;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* ── Suppression d'un article ── */
+.btn-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #94a3b8;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-remove:hover { 
+  color: #ef4444; 
+  background: #fff1f2; 
+}
+
+/* ── Résumé du Panier ── */
+.panier-resume {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+}
+
+.resume-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 1.25rem;
+  color: #0c1a30;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.resume-ligne {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  padding: 8px 0;
+  border-top: 1px dashed #e2e8f0;
+}
+.resume-ligne:first-of-type { border-top: none; }
+.resume-label { color: #64748b; }
+.resume-val { font-weight: 600; color: #0c1a30; }
+
+.resume-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 12px;
+  padding-top: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0c1a30;
+}
+.resume-total span:last-child { 
+  font-size: 22px; 
+  color: #1084ff; /* Le prix total s'illumine en bleu BNCH */
+}
+
+/* ── Boutons d'Action Principaux ── */
+.btn-commander {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  background: #1084ff; /* Identitaire BNCH */
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(16, 132, 255, 0.15);
+  transition: all 0.2s ease;
+}
+.btn-commander:hover { 
+  background: #0070e0; 
+  box-shadow: 0 4px 16px rgba(16, 132, 255, 0.25);
+}
+
+.btn-continuer {
+  width: 100%;
+  margin-top: 8px;
+  padding: 11px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+.btn-continuer:hover { 
+  background: #f8fafc; 
+  color: #0c1a30;
+  border-color: #cbd5e1;
+}
+
+
+/* ════════════════════════════════════════
+   MOBILE — < 600px
+   Layout : Stack vertical & compacité max
+   ════════════════════════════════════════ */
+@media (max-width: 599px) {
+  .panier-page { padding: 1rem; margin-top: 70px; }
+  .panier-title { font-size: 18px; }
+
+  .panier-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Transformation du produit en grille responsive */
+  .cart-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto auto;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .item-img {
+    grid-column: 1;
+    grid-row: 1;
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+  }
+
+  .item-info {
+    grid-column: 2 / span 2;
+    grid-row: 1;
+  }
+
+  /* Actions du bas poussées en ligne 2 */
+  .item-qty {
+    grid-column: 1 / span 2;
+    grid-row: 2;
+    align-self: center;
+    justify-self: start;
+  }
+
+  .item-prix {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: center;
+    text-align: right;
+  }
+
+  .btn-remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+  }
+  .cart-item { position: relative; } /* Pour caler le bouton croix en haut à droite */
+
+  .panier-resume { position: static; }
+}
+
+
+/* ════════════════════════════════════════
+   TABLETTE — 600px – 899px
+   Layout : Articles empilés, boutons côte-à-côte
+   ════════════════════════════════════════ */
+@media (min-width: 600px) and (max-width: 899px) {
+  .panier-body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Intégration des boutons du bas sur la même ligne */
+  .resume-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 1.25rem;
+  }
+  .btn-commander, .btn-continuer {
+    margin-top: 0;
+    flex: 1;
+  }
+}
+
+
+/* ════════════════════════════════════════
+   DESKTOP — ≥ 900px
+   Layout : Split structuré à 2 colonnes avec sticky
+   ════════════════════════════════════════ */
+@media (min-width: 900px) {
+  .panier-body {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* Encapsuleur de résumé bloqué en haut au défilement */
+  .panier-resume {
+    position: sticky;
+    top: 90px; /* S'aligne parfaitement avec votre barre supérieure */
+  }
+}
+
+
+/* ── Dark Mode Adaptatif ── */
+@media (prefers-color-scheme: dark) {
+  .panier-title { color: #f8fafc; }
+  .cart-item { background: #1a2232; border-color: #242f41; }
+  .item-img { background: radial-gradient(circle, #1e293b 0%, #111827 100%); border-color: #242f41; }
+  .item-modele { color: #f8fafc; }
+  .item-dim { color: #94a3b8; }
+  .item-badge--indice { background: #242f41; color: #cbd5e1; }
+  .item-qty { background: #1e293b; }
+  .qty-btn { background: #2d3748; color: #f8fafc; }
+  .qty-btn:hover { background: #475569; }
+  .qty-val { color: #f8fafc; }
+  .prix-total { color: #f8fafc; }
+  
+  .panier-resume { background: #1a2232; border-color: #242f41; }
+  .resume-title { color: #f8fafc; }
+  .resume-val { color: #f8fafc; }
+  .resume-total { color: #f8fafc; border-color: #242f41; }
+  .btn-continuer { background: #1a2232; border-color: #242f41; color: #94a3b8; }
+  .btn-continuer:hover { background: #242f41; color: #f8fafc; }
+}

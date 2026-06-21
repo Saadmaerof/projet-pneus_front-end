@@ -1,0 +1,155 @@
+/* ════════════════════════════════════════
+   WhyChooseUs — Section "Pourquoi nous choisir ?"
+   Charte Graphique BNCH (Harmonisé avec le Footer)
+════════════════════════════════════════ */
+
+@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css');
+
+.why-section {
+  /* MODIFIÉ : Même couleur crème que le footer pour une transition fluide */
+  background: #fdfbf7; 
+  border-top: 1px solid #f3f1e9;
+  border-bottom: 1px solid #f3f1e9;
+  padding: 80px 24px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ── TITRE ── */
+.why-title {
+  font-size: 34px;
+  font-weight: 800;
+  /* MODIFIÉ : Couleur sombre BNCH */
+  color: #0c1a30; 
+  text-align: center;
+  margin: 0 0 48px;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+/* ── GRILLE ── */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── CARTE ── */
+.why-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* MODIFIÉ : Bordure ultra-légère pour détacher la carte du fond crème */
+  border: 1px solid #f1f5f9;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.why-card:hover {
+  transform: translateY(-4px);
+  /* MODIFIÉ : Ombre plus douce et moderne */
+  box-shadow: 0 12px 24px rgba(12, 26, 48, 0.04);
+  border-color: #e2e8f0;
+}
+
+/* ── ICÔNES (Harmonisées BNCH) ── */
+.why-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+/* MODIFIÉ : Déclinaisons de couleurs plus professionnelles et bleus BNCH */
+.why-icon--blue   { background: #1084ff12; color: #1084ff; }
+.why-icon--green  { background: #10b98112; color: #10b981; }
+.why-icon--amber  { background: #f59e0b12; color: #f59e0b; }
+.why-icon--purple { background: #6366f112; color: #6366f1; }
+.why-icon--teal   { background: #0d948812; color: #0d9488; }
+.why-icon--coral  { background: #ef444412; color: #ef4444; }
+
+/* ── TEXTE ── */
+.why-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0c1a30;
+  margin: 0 0 6px;
+  line-height: 1.4;
+}
+
+.why-card-desc {
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ════════════════════════════════════════
+   TABLETTE — ≤ 900px  →  2 colonnes
+════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .why-section {
+    padding: 60px 24px;
+  }
+
+  .why-title {
+    font-size: 28px;
+    margin-bottom: 36px;
+  }
+
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .why-card {
+    padding: 26px 20px;
+  }
+}
+
+/* ════════════════════════════════════════
+   MOBILE — ≤ 600px  →  1 colonne
+════════════════════════════════════════ */
+@media (max-width: 600px) {
+  .why-section {
+    padding: 48px 16px;
+  }
+
+  .why-title {
+    font-size: 24px;
+    margin-bottom: 28px;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .why-card {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 20px 16px;
+    gap: 16px;
+  }
+
+  .why-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+
+  .why-card-title {
+    font-size: 15px;
+  }
+
+  .why-card-desc {
+    font-size: 13px;
+  }
+}

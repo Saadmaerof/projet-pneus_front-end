@@ -1,0 +1,458 @@
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES (Couleurs Navbar BNCH)
+   ========================================================================== */
+:root {
+  --primary-color: #1e88e5;         /* Le bleu royal de ton bouton "Rendez-vous" */
+  --primary-hover: #1565c0;       
+  
+  /* Remplacement du vert par le bleu clair dynamique de ton logo de pneu */
+  --accent-blue-light: #00a2ff;     /* Teinte principale pour la sélection active */
+  --accent-blue-hover: #0082cc;
+  --accent-blue-bg: #e3f2fd;        /* Fond bleu très clair doux */
+  
+  --text-dark: #1e293b;             /* Couleur anthracite de ton logo */
+  --text-muted: #64748b;          
+  --bg-card: #ffffff;
+  --bg-app: #f8fafc;
+  --border-light: #f1f5f9;        
+  --radius-button: 16px;            /* Look très arrondi identique à ta maquette */
+  --radius-card: 24px;
+}
+
+/* Conteneur principal avec espace de sécurité pour la Navbar */
+.rdv-container {
+  max-width: 1100px;
+  margin: 5rem auto 2rem auto;      
+  padding: 1.5rem;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-dark);
+}
+
+/* En-tête de section moderne */
+.step-header {
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 1.5rem;
+}
+.step-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 0.5rem 0;
+}
+.step-subtitle {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ==========================================================================
+   ICÔNES PROFESSIONNELLES (SYSTÈME VECTORIEL MASQUÉ)
+   ========================================================================== */
+.vehicle-icon-wrapper, .service-icon-box {
+  width: 24px;
+  height: 24px;
+  background-color: var(--text-muted);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+/* Injection CDN */
+.icon-car {     mask: url('https://api.iconify.design/lucide:car.svg') no-repeat center / contain; -webkit-mask: url('https://api.iconify.design/lucide:car.svg') no-repeat center / contain; }
+.icon-suv {     mask: url('https://api.iconify.design/lucide:car-front.svg') no-repeat center / contain; -webkit-mask: url('https://api.iconify.design/lucide:car-front.svg') no-repeat center / contain; }
+.icon-van {     mask: url('https://api.iconify.design/lucide:truck.svg') no-repeat center / contain; -webkit-mask: url('https://api.iconify.design/lucide:truck.svg') no-repeat center / contain; }
+.icon-moto {    mask: url('https://api.iconify.design/lucide:bike.svg') no-repeat center / contain; -webkit-mask: url('https://api.iconify.design/lucide:bike.svg') no-repeat center / contain; }
+.icon-tractor { mask: url('https://api.iconify.design/ph:tractor-bold.svg') no-repeat center / contain; -webkit-mask: url('https://api.iconify.design/ph:tractor-bold.svg') no-repeat center / contain; }
+
+.icon-tyre {    mask: url('https://api.iconify.design/gi:car-wheel.svg') no-repeat center / contain; -webkit-mask: url('https://api.iconify.design/gi:car-wheel.svg') no-repeat center / contain; }
+.icon-balance { mask: url('https://api.iconify.design/la:balance-scale.svg') no-repeat center / contain; -webkit-mask: url('https://api.iconify.design/la:balance-scale.svg') no-repeat center / contain; }
+.icon-wrench {  mask: url('https://api.iconify.design/lucide:wrench.svg') no-repeat center / contain; -webkit-mask: url('https://api.iconify.design/lucide:wrench.svg') no-repeat center / contain; }
+
+/* MODIFICATION ICI : L'icône poids-lourd utilise maintenant un CDN fiable */
+.icon-truck { 
+  mask: url('https://api.iconify.design/ph:truck-bold.svg') no-repeat center / contain; 
+  -webkit-mask: url('https://api.iconify.design/ph:truck-bold.svg') no-repeat center / contain; 
+}
+
+/* ==========================================================================
+   ÉTAPE 1 : GRIDS & CARDS RAFFINÉES
+   ========================================================================== */
+.section-label {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin: 2.5rem 0 1.25rem;
+}
+
+.vehicles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.vehicle-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-button);
+  padding: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+}
+.vehicle-card:hover {
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.05);
+}
+.vehicle-info .v-name {
+  font-weight: 700;
+  font-size: 16px;
+  margin: 0 0 4px 0;
+  color: var(--text-dark);
+}
+.vehicle-info .v-plate {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* État Véhicule Sélectionné */
+.vehicle-card.selected {
+  background: var(--accent-blue-bg);
+  border-color: var(--accent-blue-light);
+  box-shadow: 0 4px 12px rgba(0, 162, 255, 0.1);
+}
+.vehicle-card.selected .vehicle-icon-wrapper {
+  background-color: var(--accent-blue-light);
+}
+
+/* Listes des services */
+.services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.service-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.service-item:hover {
+  border-color: #cbd5e1;
+  background: var(--bg-app);
+}
+.service-info-block .service-name {
+  font-weight: 700;
+  font-size: 16px;
+  margin: 0 0 4px 0;
+}
+.service-info-block .service-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* État Service Sélectionné */
+.service-item.selected {
+  background: var(--accent-blue-bg);
+  border-color: var(--accent-blue-light);
+}
+.service-item.selected .service-icon-box {
+  background-color: var(--accent-blue-light);
+}
+
+/* Checkbox avec coche */
+.custom-checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.2s ease;
+  background: #fff;
+}
+.custom-checkbox.checked {
+  background: var(--accent-blue-light);
+  border-color: var(--accent-blue-light);
+}
+.custom-checkbox.checked::after {
+  content: '';
+  position: absolute;
+  width: 5px; height: 10px;
+  border: solid white;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+  top: 2px;
+}
+
+/* Alignment du bouton suivant seul */
+.single-nav-btn {
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   ÉTAPE 2 : DISPOSITION DOUBLE COLONNE
+   ========================================================================== */
+.step-two-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr; 
+  gap: 4rem;
+  background: var(--bg-card);
+  padding: 2.5rem;
+  border-radius: var(--radius-card);
+}
+
+.calendar-section { background: #ffffff; }
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding: 0 0.5rem;
+}
+.cal-month-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.cal-nav-btn {
+  background: var(--bg-app);
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s;
+}
+.cal-nav-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 8px; height: 8px;
+  border-left: 2.5px solid var(--text-dark);
+  border-bottom: 2.5px solid var(--text-dark);
+}
+.cal-nav-btn--prev::before { transform: translate(-35%, -50%) rotate(45deg); }
+.cal-nav-btn--next::before { transform: translate(-65%, -50%) rotate(-135deg); }
+.cal-nav-btn:hover { background: #e2e8f0; }
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+}
+.cal-day-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+  padding-bottom: 10px;
+  text-align: center;
+}
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-dark);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+.cal-day:hover:not(.empty):not(.past) { background: var(--bg-app); }
+.cal-day.today {
+  border: 2px solid var(--accent-blue-light);
+  color: var(--accent-blue-light);
+  font-weight: 700;
+}
+.cal-day.selected {
+  background: var(--accent-blue-light) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 162, 255, 0.2);
+}
+.cal-day.past {
+  color: #e2e8f0;
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.cal-day.empty { cursor: default; }
+
+.time-section { display: flex; flex-direction: column; }
+.time-section-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin: 0 0 2rem 0;
+}
+.time-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.slot-button {
+  padding: 16px;
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-button);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.slot-button:hover:not(.unavailable) { background: #edf2f7; }
+.slot-button.selected {
+  background: var(--accent-blue-light) !important;
+  border-color: var(--accent-blue-light) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(0, 162, 255, 0.15);
+}
+.slot-button.unavailable {
+  background: #f1f5f9;
+  color: #cbd5e1;
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   FORMULAIRE DE CONFIRMATION (RECAP) & TEXTAREA
+   ========================================================================== */
+.summary-wrapper {
+  background: var(--bg-app);
+  padding: 1.5rem;
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 10px;
+}
+.field-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 2rem; }
+.field-label { font-size: 15px; font-weight: 600; color: var(--text-dark); }
+
+textarea {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 16px;
+  background-color: var(--bg-app);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-button);
+  color: var(--text-dark);
+  min-height: 120px;
+  outline: none;
+  resize: vertical;
+  transition: all 0.2s ease-in-out;
+}
+textarea::placeholder { color: #a0aec0; }
+textarea:focus {
+  background-color: #ffffff;
+  border-color: var(--accent-blue-light);
+  box-shadow: 0 0 0 4px rgba(0, 162, 255, 0.1);
+}
+
+/* ==========================================================================
+   BOUTONS DE NAVIGATION INTERNE
+   ========================================================================== */
+.nav-btns-row {
+  display: flex;
+  gap: 12px;
+  margin-top: auto; 
+  padding-top: 2.5rem;
+}
+.btn-primary, .btn-secondary {
+  padding: 14px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+.btn-primary { background: var(--primary-color); color: white; border: none; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-primary:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+.btn-next-step { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-next-step::after {
+  content: '';
+  width: 6px; height: 6px;
+  border-right: 2px solid white;
+  border-top: 2px solid white;
+  transform: rotate(45deg);
+}
+
+.btn-secondary { background: #ffffff; border: 1px solid #cbd5e1; color: var(--text-muted); }
+.btn-secondary:hover { background: var(--bg-app); }
+
+/* Écran de Succès Final */
+.success-screen { text-align: center; padding: 3rem 1rem; }
+.success-checkmark-circle {
+  width: 72px; height: 72px;
+  background: var(--accent-blue-bg);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.5rem; position: relative;
+}
+.success-checkmark-circle::after {
+  content: '';
+  width: 12px; height: 24px;
+  border: solid var(--accent-blue-light);
+  border-width: 0 4px 4px 0;
+  transform: rotate(45deg);
+  position: absolute; top: 16px;
+}
+.badge-reference {
+  display: inline-block; background: var(--bg-app);
+  padding: 8px 24px; border-radius: 10px;
+  font-family: monospace; font-size: 16px; font-weight: bold;
+}
+.error-banner { background: #fee2e2; color: #991b1b; padding: 12px; border-radius: 10px; margin-bottom: 1.5rem; }
+
+/* Animations */
+.animate-fade-in { animation: fadeIn 0.3s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ==========================================================================
+   RESPONSIVE DESIGN AUTOMATIQUE
+   ========================================================================== */
+@media (max-width: 900px) {
+  .step-two-layout { grid-template-columns: 1fr; gap: 3rem; padding: 1.5rem; }
+  .time-slots-grid { grid-template-columns: repeat(4, 1fr); }
+  .vehicles-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .rdv-container { margin-top: 3rem; }
+  .vehicles-grid { grid-template-columns: 1fr; }
+  .cal-grid { gap: 6px; }
+  .cal-day { font-size: 13px; border-radius: 8px; }
+  .time-slots-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav-btns-row { flex-direction: column-reverse; }
+}

@@ -1,0 +1,317 @@
+/* ───────────────────────────
+   OVERLAY
+─────────────────────────── */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1100;
+}
+
+/* ───────────────────────────
+   SIDEBAR (panneau droit)
+─────────────────────────── */
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  height: 100vh;
+  width: 300px;
+  background: #ffffff;
+  z-index: 1101;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 16px 20px 20px;
+  box-shadow: -4px 0 16px rgba(0, 0, 0, 0.08);
+  font-family: 'Barlow', sans-serif;
+  transition: right 0.25s ease;
+  overflow-y: auto;
+}
+
+.sidebar-open {
+  right: 0;
+}
+
+/* ───────────────────────────
+   HEADER
+─────────────────────────── */
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-logo-mark {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.sidebar-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.sidebar-logo-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 3px;
+  color: #111;
+}
+
+.sidebar-logo-name span {
+  color: #1e90ff;
+}
+
+.sidebar-logo-tagline {
+  font-size: 7px;
+  letter-spacing: 2px;
+  color: #aaa;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* ───────────────────────────
+   NAVIGATION & SÉLECTEUR
+─────────────────────────── */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #333;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sidebar-link:hover {
+  background: #f0f7ff;
+  color: #1e90ff;
+}
+
+.sidebar-link i {
+  font-size: 16px;
+  color: #1e90ff;
+}
+
+/* Conteneur global du sélecteur calqué sur .sidebar-link */
+.sidebar-select-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+/* Alignement parfait de l'icône de catégorie à gauche */
+.sidebar-select-container .select-icon {
+  position: absolute;
+  left: 8px;
+  font-size: 16px;
+  color: #1e90ff; /* Bleu natif de tes icônes */
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Rendu visuel du select cloné sur .sidebar-link */
+.sidebar-select-link {
+  width: 100%;
+  padding: 10px 30px 10px 44px; /* Recul précis pour l'icône et la flèche indicative */
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase; /* Force le titre principal en lettres capitales */
+  color: #333;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  transition: color 0.15s;
+}
+
+/* Effets de survol simultanés sur le conteneur complet */
+.sidebar-select-container:hover {
+  background: #f0f7ff;
+}
+
+.sidebar-select-container:hover .sidebar-select-link {
+  color: #1e90ff;
+}
+
+/* Icône de flèche subtile sur le bord droit */
+.sidebar-select-container::after {
+  content: "▾";
+  position: absolute;
+  right: 12px;
+  font-size: 12px;
+  color: #333;
+  pointer-events: none;
+  transition: color 0.15s;
+}
+
+.sidebar-select-container:hover::after {
+  color: #1e90ff;
+}
+
+/* Options internes déroulantes */
+.sidebar-select-link option {
+  text-transform: none; /* Conserve la casse naturelle pour une lecture aisée des sous-options */
+  color: #333;
+  background-color: #ffffff;
+}
+
+.sidebar-select-link option:disabled {
+  color: #aaa;
+}
+
+/* ───────────────────────────
+   HISTORIQUE DES COMMANDES
+─────────────────────────── */
+.sidebar-history {
+  border-top: 1px solid #eee;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.sidebar-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+  margin: 0;
+}
+
+.sidebar-section-title i {
+  font-size: 16px;
+  color: #1e90ff;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-empty {
+  font-size: 12px;
+  color: #999;
+  margin: 0;
+}
+
+.history-item {
+  background: #f7f9fc;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.history-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.history-num {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #111;
+}
+
+.history-detail {
+  font-size: 11.5px;
+  color: #777;
+  margin: 0;
+}
+
+.history-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.statut-success { background: #e3f6e8; color: #1e8e3e; }
+.statut-info    { background: #e6f1fb; color: #1e90ff; }
+.statut-danger  { background: #fdeaea; color: #d93025; }
+
+/* ───────────────────────────
+   PROMPT CONNEXION (non connecté)
+─────────────────────────── */
+.history-login-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f7f9fc;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.history-login-prompt p {
+  font-size: 12.5px;
+  color: #666;
+  margin: 0;
+  text-align: center;
+}
+
+/* ───────────────────────────
+   BOUTON "VOIR TOUT"
+─────────────────────────── */
+.sidebar-cta {
+  margin-top: 4px;
+  width: 100%;
+  border: 1px solid #1e90ff;
+  background: #fff;
+  color: #1e90ff;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 9px 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sidebar-cta:hover {
+  background: #1e90ff;
+  color: #fff;
+}
+
+/* ───────────────────────────
+   RESPONSIVE
+─────────────────────────── */
+@media (max-width: 600px) {
+  .sidebar { width: 85vw; right: -90vw; }
+}

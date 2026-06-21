@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;700;900&display=swap');
+
+.bnch-hero {
+    margin-top: 66px;
+  font-family: 'Barlow', sans-serif;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 28px 40px 44px;
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+  position: relative;
+}
+
+/* ── Logo ── */
+.bnch-hero__logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.bnch-hero__logo svg {
+  flex-shrink: 0;
+}
+
+.bnch-hero__logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  gap: 3px;
+}
+
+.bnch-hero__logo-text strong {
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: #111;
+}
+
+.bnch-hero__logo-text span {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: #999;
+  font-weight: 400;
+}
+
+/* ── Content ── */
+.bnch-hero__content {
+  z-index: 1;
+}
+
+.bnch-hero__title {
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1;
+  color: #111;
+  margin: 0 0 14px;
+  letter-spacing: -2px;
+}
+
+.bnch-hero__desc {
+  font-size: 14px;
+  color: #777;
+  line-height: 1.65;
+  margin: 0 0 24px;
+  max-width: 380px;
+  font-weight: 400;
+}
+
+/* ── Selects 2x2 ── */
+.bnch-hero__selects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  max-width: 600px;
+  margin-bottom: 12px;
+}
+
+.bnch-hero__sel {
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+  color: #333;
+  background: #fff;
+  border: 1px solid #ccc6be;
+  border-radius: 6px;
+  padding: 10px 30px 10px 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  cursor: pointer;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+
+.bnch-hero__sel:hover {
+  border-color: #1E90FF;
+}
+
+.bnch-hero__sel:focus {
+  outline: none;
+  border-color: #1E90FF;
+  box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.12);
+}
+
+/* ── Search button ── */
+.bnch-hero__btn {
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff;
+  background: #1E90FF;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 28px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 400px;
+  width: 100%;
+  transition: background 0.15s;
+ grid-column-start: 1;
+  grid-column-end: 3;
+  justify-self: center;
+
+}
+
+.bnch-hero__btn:hover {
+  background: #1270cc;
+}
+
+/* ── Watermark wheel ── */
+.bnch-hero__watermark {
+  position: absolute;
+  right: 10px;
+  top: 40%;
+  transform: translateY(-40%);
+  width: 350px;
+  height: 350px;
+  pointer-events: none;
+}
+
+
+/* ── Responsive ── */
+
+@media (max-width: 600px) {
+  .bnch-hero {
+    padding: 24px 20px 32px;
+  }
+
+  .bnch-hero__title {
+    font-size: 38px;
+  }
+
+  .bnch-hero__selects {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+
+  .bnch-hero__btn {
+   grid-column-start: 1;
+  grid-column-end: 2;
+    max-width: 100%;
+  }
+
+  .bnch-hero__watermark {
+    width: 250px;
+    height: 250px;
+    right: -20px;
+     top: 50%;
+    transform: translateY(-50%);
+    
+  }
+}

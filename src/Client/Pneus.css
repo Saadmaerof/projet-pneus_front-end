@@ -1,0 +1,146 @@
+/* ── Pneus.css ───────────────────────────────────────── */
+
+/* Grille de chargement calquée sur la grille finale à 4 colonnes */
+.pneu-grid-skeleton {
+  display: grid;
+  gap: 20px;
+  padding: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 550px) { .pneu-grid-skeleton { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 850px) { .pneu-grid-skeleton { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1200px) { .pneu-grid-skeleton { grid-template-columns: repeat(4, 1fr); } }
+
+/* Fausse Carte (Skeleton) */
+.pneu-card-sk {
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 420px; /* Aligné sur la hauteur moyenne d'une carte */
+}
+
+.pneu-card-sk__img {
+  height: 180px;
+  background-color: #f1f5f9;
+}
+
+.pneu-card-sk__body {
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Éléments génériques du Skeleton */
+.line-sk {
+  background-color: #f1f5f9;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.brand-sk { width: 40%; height: 12px; }
+.model-sk { width: 75%; height: 18px; margin-bottom: 16px; }
+.dim-sk   { width: 50%; height: 22px; border-radius: 20px; margin-bottom: 20px; }
+.desc-sk  { width: 100%; height: 40px; flex: 1; }
+
+/* Faux Puces techniques */
+.specs-sk-container {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.spec-sk {
+  flex: 1;
+  height: 42px;
+  background-color: #f1f5f9;
+  border-radius: 10px;
+}
+
+/* Zone du bas (Prix + Bouton) */
+.bottom-sk {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+.price-sk { width: 35%; height: 24px; background-color: #f1f5f9; border-radius: 4px; }
+.btn-sk   { width: 55%; height: 40px; background-color: #f1f5f9; border-radius: 10px; }
+
+/* ── Animation de miroitement (Shimmer EFFECT) ─────── */
+.shimmer {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: pneu-shimmer 1.5s infinite linear;
+}
+
+@keyframes pneu-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Interface d'Erreur (Style BNCH Épuré) ───────────── */
+.pneus-error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  margin: 60px auto;
+  max-width: 420px;
+  background: #ffffff;
+  border: 1px solid #ffe4e6;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.pneus-error-icon {
+  font-size: 36px;
+  margin-bottom: 14px;
+}
+
+.pneus-error-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0c1a30;
+  margin: 0 0 6px 0;
+}
+
+.pneus-error-message {
+  font-size: 13.5px;
+  color: #64748b;
+  margin: 0 0 20px 0;
+  line-height: 1.5;
+}
+
+.pneus-retry-btn {
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 77, 77, 0.15);
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.pneus-retry-btn:hover { background-color: #e63939; }
+.pneus-retry-btn:active { transform: scale(0.98); }
+
+/* Adaptatif Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .pneu-card-sk { background: #1a2232; border-color: #242f41; }
+  .pneu-card-sk__img, .line-sk, .spec-sk { background-color: #1e293b; }
+  .shimmer {
+    background: linear-gradient(90deg, #1e293b 25%, #2d3748 50%, #1e293b 75%);
+    background-size: 200% 100%;
+  }
+  .pneus-error-container { background: #1a2232; border-color: #312025; }
+  .pneus-error-title { color: #f8fafc; }
+}
